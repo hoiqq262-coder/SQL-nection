@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống tra cứu sinh viên</title>
+</head>
+<body>
+    <h2>HỆ THỐNG TRA CỨU SINH VIÊN</h2>
+
+    <form method="POST">
+        <label>Mã sinh viên:</label>
+        <input
+            type="text"
+            name="student_id"
+            placeholder="Nhập mã sinh viên"
+            required
+        >
+        <button type="submit">Tìm kiếm</button>
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if student %}
+        <h3>Thông tin sinh viên</h3>
+        <p>Mã sinh viên: {{ student['student_id'] }}</p>
+        <p>Họ tên: {{ student['full_name'] }}</p>
+        <p>Lớp: {{ student['class_name'] }}</p>
+        <p>Ngành: {{ student['major'] }}</p>
+    {% endif %}
+</body>
+</html>
